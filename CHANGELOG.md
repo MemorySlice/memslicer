@@ -5,15 +5,13 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
-### Changes
-
-- Threads dropped from the capture for lacking a program counter or stack
-  pointer (spec Section 5.7) are reported in one WARNING with their thread
-  ids and the missing register, instead of a DEBUG line per thread; when no
-  thread survives the message says the capture has no Thread Context
-  blocks. The summary shows them as `Threads : N (M dropped: no PC/SP)`
-  and `AcquireResult.threads_dropped` counts them.
-
+- improved warnings and capture summaries for threads dropped due to missing program counters or stack pointers
+- added TEB addresses to Thread Context blocks for Frida captures on Windows x86/x64
+- added support for full-width vector and x87 registers in the LLDB backend
+- aligned Thread Context register names with the .msl specification
+- fixed TLS register role assignment based on the target OS and architecture
+- fixed parsing of unquoted architecture names in the GDB backend
+- fixed the publish workflow to require a version bump before publishing to PyPI
 
 
 ## [0.5.2] - 2026-10-25
