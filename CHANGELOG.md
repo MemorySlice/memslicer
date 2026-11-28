@@ -5,6 +5,7 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- improved warnings and capture summaries for threads dropped due to missing program counters or stack pointers
 - added TEB addresses to Thread Context blocks for Frida captures on Windows x86/x64
 - added support for full-width vector and x87 registers in the LLDB backend
 - aligned Thread Context register names with the .msl specification
