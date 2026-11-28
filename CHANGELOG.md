@@ -5,17 +5,12 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
-### Bug Fixes
-
-- GDB backend: `show architecture` output in the form
-  `The target architecture is set automatically (currently i386)` (newer and
-  Windows GDB builds, unquoted architecture name) is now parsed. Previously
-  platform detection raised `Cannot parse GDB architecture output` and the
-  gdb backend was unusable there.
-- CI: the publish workflow only publishes on a real version bump. When
-  `pyproject.toml` changed without touching the `version` line, the previous
-  version was read as empty and every such push to `main` attempted a PyPI
-  publish.
+- added TEB addresses to Thread Context blocks for Frida captures on Windows x86/x64
+- added support for full-width vector and x87 registers in the LLDB backend
+- aligned Thread Context register names with the .msl specification
+- fixed TLS register role assignment based on the target OS and architecture
+- fixed parsing of unquoted architecture names in the GDB backend
+- fixed the publish workflow to require a version bump before publishing to PyPI
 
 
 ## [0.5.2] - 2026-10-25
